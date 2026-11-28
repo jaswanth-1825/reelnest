@@ -71,6 +71,7 @@ function renderGenres() {
 function openMovie(id, autoplay = false) {
   const m = state.movies.find((x) => x.id === Number(id)); if (!m) return;
   state.current = m;
+  const l = $('#ytLink'); if (l) l.style.display = 'none';
   $('#player').innerHTML = '';
   $('#player').style.backgroundImage = bg(m);
   $('#player').innerHTML = `<span class="ptitle">${esc(m.title)}</span>`;
@@ -81,10 +82,33 @@ function openMovie(id, autoplay = false) {
   $('#movieModal').hidden = false;
   if (autoplay) play();
 }
+function showWatchLink(url) {
+  let a = $('#ytLink');
+  if (!a) {
+    a = document.createElement('a');
+    a.id = 'ytLink';
+    a.className = 'btn ghost';
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.style.textDecoration = 'none';
+    a.textContent = 'Watch trailer';
+    document.querySelector('#movieModal .actions').appendChild(a);
+  }
+  a.href = url || '#';
+  a.style.display = url ? 'inline-block' : 'none';
+}
 function play() {
   const m = state.current; if (!m) return;
-  const src = m.video_url || 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4';
-  $('#player').innerHTML = `<video src="${src}" controls autoplay></video>`;
+  const p = $('#player');
+  const url = m.video_url;
+  if (!url) { p.innerHTML = '<span class="ptitle">No trailer added for this title yet.</span>'; showWatchLink(''); return; }
+  if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(url)) {
+    p.innerHTML = `<video src="${esc(url)}" controls autoplay playsinline></video>`;
+  } else {
+    p.innerHTML = '<span class="ptitle">Trailer opened in a new tab.</span>';
+    window.open(url, '_blank', 'noopener');
+  }
+  showWatchLink(url);
 }
 const syncListBtn = () => {
   $('#mList').textContent = state.list.has(state.current?.id) ? 'Remove from My List' : 'Add to My List';
