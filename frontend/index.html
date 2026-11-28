@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Reelnest - Watch movies and series</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="logo" href="/">reelnest</a>
+    <nav class="genres" id="genreNav" aria-label="Genres"></nav>
+    <div class="nav-right">
+      <input id="search" type="search" placeholder="Search titles" aria-label="Search titles" />
+      <button class="btn ghost" id="authBtn">Sign in</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="hero" aria-live="polite"></section>
+    <div id="rows"></div>
+  </main>
+
+  <footer class="foot">Reelnest is a student project. Titles are fictional and for demonstration only.</footer>
+
+  <!-- Details / player modal -->
+  <div class="modal" id="movieModal" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+      <button class="close" data-close aria-label="Close">&times;</button>
+      <div class="player" id="player"></div>
+      <div class="sheet-body">
+        <h2 id="mTitle"></h2>
+        <p class="meta" id="mMeta"></p>
+        <p id="mDesc"></p>
+        <div class="actions">
+          <button class="btn primary" id="mPlay">Play</button>
+          <button class="btn ghost" id="mList">Add to My List</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Auth modal -->
+  <div class="modal" id="authModal" hidden>
+    <div class="sheet narrow" role="dialog" aria-modal="true" aria-labelledby="aTitle">
+      <button class="close" data-close aria-label="Close">&times;</button>
+      <div class="sheet-body">
+        <h2 id="aTitle">Sign in</h2>
+        <div class="field"><label for="email">Email</label><input id="email" type="email" autocomplete="email" /></div>
+        <div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" minlength="6" /></div>
+        <p class="error" id="authError" role="alert"></p>
+        <button class="btn primary full" id="authSubmit">Sign in</button>
+        <button class="link" id="authSwitch">New here? Create an account</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0/dist/umd/supabase.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
